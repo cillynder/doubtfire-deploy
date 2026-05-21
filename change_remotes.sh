@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env sh
 
 APP_PATH=`echo $0 | awk '{split($0,patharr,"/"); idx=1; while(patharr[idx+1] != "") { if (patharr[idx] != "/") {printf("%s/", patharr[idx]); idx++ }} }'`
 APP_PATH=`cd "$APP_PATH"; pwd`
@@ -20,7 +20,7 @@ function setup_remote {
 
   cd "$PROJECT_PATH"
 
-  ORIGIN_URL="https://github.com/${GH_USER}/${PROJECT}.git"
+  ORIGIN_URL="git@github.com:${GH_USER}/${PROJECT}.git"
   UPSTREAM_URL="https://github.com/doubtfire-lms/${PROJECT}.git"
 
   echo "Setting up $PROJECT"
@@ -33,9 +33,11 @@ function setup_remote {
   if [ $? -ne 0 ]; then
     git remote add upstream "$UPSTREAM_URL"
   fi
+  git fetch --all
+  git checkout --track upstream/10.0.x
 }
 
 setup_remote 'doubtfire-deploy' "${APP_PATH}"
 setup_remote 'doubtfire-api' "${APP_PATH}/doubtfire-api"
 setup_remote 'doubtfire-web' "${APP_PATH}/doubtfire-web"
-setup_remote 'doubtfire-overseer' "${APP_PATH}/doubtfire-overseer"
+# setup_remote 'doubtfire-overseer' "${APP_PATH}/doubtfire-overseer"
